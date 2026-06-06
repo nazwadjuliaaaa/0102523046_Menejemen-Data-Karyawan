@@ -3,6 +3,14 @@ import { PrismaClient } from '@prisma/client'
 const prisma = new PrismaClient()
 
 async function main() {
+  // Clear existing data to prevent duplicates
+  console.log('Clearing database...')
+  await prisma.employee.deleteMany()
+  await prisma.skill.deleteMany()
+  await prisma.position.deleteMany()
+  await prisma.department.deleteMany()
+
+  console.log('Seeding new data...')
   const tech = await prisma.department.create({
     data: {
       name: 'Technology'
@@ -49,3 +57,10 @@ async function main() {
 }
 
 main()
+  .catch((e) => {
+    console.error(e)
+    process.exit(1)
+  })
+  .finally(async () => {
+    await prisma.$disconnect()
+  })
